@@ -1,0 +1,23 @@
+name: Build Windows
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: go mod download
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - run: go run github.com/tc-hib/go-winres@v0.3.3 make --arch amd64
+      - run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-H=windowsgui -s -w" -o Hamle.exe .

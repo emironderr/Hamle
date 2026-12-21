@@ -1,0 +1,25 @@
+{
+  "name": "hamle",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --check ui/app.js && go test ./..."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "chessboard-element": "1.2.0",
+    "esbuild": "0.28.2",
+    "maia3-js": "0.2.0",
+    "onnxruntime-web": "1.22.0",
+    "stockfish": "17.1.0"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  },
+  "private": true
+}
